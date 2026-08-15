@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base reset ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* ── Light mode base ─────────────────────────────────────────────────────────── */
+body {
+  margin: 0;
+  background-color: #F8F4F0;
+  color: #1A1A1A;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── Dark mode base ──────────────────────────────────────────────────────────── */
+.dark body {
+  background-color: #052E2E;
+  color: #F0EEEC;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E8C9CF; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #A25524; }
+.dark ::-webkit-scrollbar-thumb { background: #0A4D4D; }
+
+/* ── Focus ───────────────────────────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid #A25524; outline-offset: 2px; }
+
+/* ── Component layer ─────────────────────────────────────────────────────────── */
+@layer components {
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-[16px] border border-[#EDE8E3] p-5 shadow-card;
+  }
+  .dark .card {
+    @apply bg-[#0A4D4D] border-[#0D5F5F];
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply bg-[#A25524] text-white font-semibold px-4 py-2.5 rounded-[10px]
+      hover:bg-[#8E4A1E] active:bg-[#7A3F19] transition-colors duration-150
+      focus-visible:ring-2 focus-visible:ring-[#A25524] focus-visible:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Secondary button */
+  .btn-secondary {
+    @apply bg-white text-[#1A1A1A] border border-[#EDE8E3] font-medium px-4 py-2.5
+      rounded-[10px] hover:bg-[#F8F4F0] transition-colors duration-150
+      focus-visible:ring-2 focus-visible:ring-[#A25524] focus-visible:ring-offset-2
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .dark .btn-secondary {
+    @apply bg-[#0A4D4D] text-[#F0EEEC] border-[#0D5F5F] hover:bg-[#0D5F5F];
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply text-[#5C5C5C] font-medium px-3 py-1.5 rounded-[10px]
+      hover:bg-[#F8F4F0] transition-colors duration-150
+      focus-visible:ring-2 focus-visible:ring-[#A25524] focus-visible:ring-offset-2;
+  }
+  .dark .btn-ghost {
+    @apply text-[#B0ADAB] hover:bg-[#0A4D4D];
+  }
+
+  /* Input */
+  .input {
+    @apply w-full border border-[#EDE8E3] rounded-[10px] px-3.5 py-2.5 text-sm
+      bg-white placeholder:text-[#9E9E9E] text-[#1A1A1A]
+      focus:outline-none focus:border-[#A25524] focus:ring-1 focus:ring-[#A25524]
+      transition-colors duration-150;
+  }
+  .dark .input {
+    @apply bg-[#0A4D4D] border-[#0D5F5F] text-[#F0EEEC] placeholder:text-[#6B8080];
+  }
+
+  /* Label */
+  .label {
+    @apply block text-sm font-medium text-[#5C5C5C] mb-1.5;
+  }
+  .dark .label { @apply text-[#A0B0B0]; }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  /* Typography utilities */
+  .section-title  { @apply text-base font-semibold text-[#1A1A1A]; }
+  .dark .section-title { @apply text-[#F0EEEC]; }
+
+  .section-subtitle { @apply text-sm text-[#9E9E9E]; }
+  .dark .section-subtitle { @apply text-[#6B8080]; }
+
+  .page-header  { @apply mb-6; }
+  .page-title   { @apply text-2xl font-bold text-[#063737]; }
+  .dark .page-title { @apply text-[#E8C9CF]; }
+
+  .page-subtitle { @apply text-sm text-[#9E9E9E] mt-1; }
+  .dark .page-subtitle { @apply text-[#6B8080]; }
+
+  /* Metric number — large financial values */
+  .metric-value {
+    @apply text-3xl font-bold tracking-tight text-[#063737];
+  }
+  .dark .metric-value { @apply text-[#F0EEEC]; }
+}
+
+/* ── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.22s ease-out both; }
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.slide-in-right { animation: slideInRight 0.22s ease-out both; }
+
+@keyframes pulse-dot {
+  0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
+  40%           { transform: scale(1); opacity: 1; }
+}
+.typing-dot { animation: pulse-dot 1.2s infinite ease-in-out; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Dark mode overrides for third-party elements ──────────────────────────── */
+.dark select option { background-color: #0A4D4D; color: #F0EEEC; }
