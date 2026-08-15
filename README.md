@@ -88,3 +88,4 @@ To connect to your FastAPI backend:
 | Secondary | `#AB776B` | Hover states |
 | Neutral | `#AC968E` | Card backgrounds |
 | Muted | `#897A74` | Supporting text |
+# finwise-ai
