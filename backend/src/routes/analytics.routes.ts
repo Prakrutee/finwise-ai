@@ -29,7 +29,7 @@ router.get('/summary', async (req, res, next) => {
     const prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
     const prevMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
 
-    async function getMonthStats(month: string) {
+    const getMonthStats = async (month: string) => {
       const { start, end } = monthRange(month);
       const [sources, txAgg] = await Promise.all([
         prisma.incomeSource.aggregate({ where: { userId, month }, _sum: { amount: true } }),
@@ -42,7 +42,7 @@ router.get('/summary', async (req, res, next) => {
         income: Number(sources._sum.amount ?? 0),
         expenses: Number(txAgg._sum.amount ?? 0),
       };
-    }
+    };
 
     const [curr, prev] = await Promise.all([getMonthStats(thisMonth), getMonthStats(prevMonth)]);
     const pctChange = (a: number, b: number) => b === 0 ? 0 : Math.round(((a - b) / b) * 1000) / 10;

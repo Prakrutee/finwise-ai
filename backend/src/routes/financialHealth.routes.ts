@@ -20,10 +20,10 @@ router.get('/', async (req, res, next) => {
     const prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
     const prevMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
 
-    function monthRange(m: string) {
+    const monthRange = (m: string) => {
       const [y, mo] = m.split('-').map(Number);
       return { start: new Date(y, mo - 1, 1), end: new Date(y, mo, 0, 23, 59, 59) };
-    }
+    };
 
     const { start: s1, end: e1 } = monthRange(thisMonth);
     const { start: s2, end: e2 } = monthRange(prevMonth);
