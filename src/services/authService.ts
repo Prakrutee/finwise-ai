@@ -1,5 +1,8 @@
-// ── Auth Service ─────────────────────────────────────────────────────────────
-// Swap mock implementation for real API calls when backend is ready.
+// ── Auth Service — REAL API ───────────────────────────────────────────────────
+// Replaces mock implementation. Calls /api/v1/auth/* on the backend.
+// Justification: Required to connect login/register/logout/forgotPassword
+//                forms to real authentication. No UI change.
+import { apiClient } from './api';
 import type {
   LoginRequest,
   LoginResponse,
@@ -8,44 +11,39 @@ import type {
   User,
 } from '@/types/auth';
 
-const MOCK_USER: User = {
-  id: '1',
-  name: 'Jatin Sharma',
-  email: 'jatin@example.com',
-  createdAt: '2024-01-01T00:00:00Z',
-};
-
-const delay = (ms: number) => new Promise((r) => setTimeout(r, ms));
+// Map backend SafeUser to frontend User shape
+function toUser(u: { id: string; name: string; email: string; role?: string; createdAt: string | Date }): User {
+  return {
+    id: u.id,
+    name: u.name,
+    email: u.email,
+    createdAt: typeof u.createdAt === 'string' ? u.createdAt : u.createdAt.toISOString(),
+  };
+}
 
 export const authService = {
   async login(credentials: LoginRequest): Promise<LoginResponse> {
-    await delay(800);
-    if (
-      credentials.email === 'jatin@example.com' &&
-      credentials.password === 'password123'
-    ) {
-      return { token: 'mock-jwt-token-finwise', user: MOCK_USER };
-    }
-    throw new Error('Invalid email or password. Please try again.');
+    const res = await apiClient.post<{ success: boolean; data: { accessToken: string; user: User } }>(
+      '/api/v1/auth/login',
+      credentials
+    );
+    return { token: res.data.data.accessToken, user: toUser(res.data.data.user) };
   },
 
   async register(data: RegisterRequest): Promise<LoginResponse> {
-    await delay(800);
-    const user: User = {
-      id: '2',
-      name: data.name,
-      email: data.email,
-      createdAt: new Date().toISOString(),
-    };
-    return { token: 'mock-jwt-token-finwise-new', user };
+    const res = await apiClient.post<{ success: boolean; data: { accessToken: string; user: User } }>(
+      '/api/v1/auth/register',
+      data
+    );
+    return { token: res.data.data.accessToken, user: toUser(res.data.data.user) };
   },
 
-  async forgotPassword(_data: ForgotPasswordRequest): Promise<void> {
-    await delay(600);
-    // Mock: always succeeds
+  async forgotPassword(data: ForgotPasswordRequest): Promise<void> {
+    await apiClient.post('/api/v1/auth/forgot-password', data);
   },
 
   async logout(): Promise<void> {
-    await delay(200);
+    // Fire and forget — clear local state regardless
+    await apiClient.post('/api/v1/auth/logout').catch(() => undefined);
   },
 };

@@ -1,0 +1,52 @@
+# ── Docker Compose (Development) ─────────────────────────────────────────────
+# Usage: docker compose up
+# Never use this in production without replacing all CHANGEME values.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: finwise_dev
+      POSTGRES_USER: finwise
+      POSTGRES_PASSWORD: dev_secret_changeme
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finwise -d finwise_dev"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: development
+      PORT: 3001
+      DATABASE_URL: postgresql://finwise:dev_secret_changeme@postgres:5432/finwise_dev?schema=public
+      ALLOWED_ORIGINS: http://localhost:5173
+      JWT_ACCESS_SECRET: dev_access_secret_at_least_32_chars_changeme
+      JWT_REFRESH_SECRET: dev_refresh_secret_at_least_32_chars_changeme
+      JWT_ACCESS_EXPIRES_IN: 15m
+      JWT_REFRESH_EXPIRES_DAYS: "7"
+      PASSWORD_RESET_EXPIRES_MINUTES: "60"
+      LOG_LEVEL: info
+      APP_URL: http://localhost:5173
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3001/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  postgres_data:

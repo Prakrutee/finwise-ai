@@ -1,0 +1,324 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FinWise AI — Production Delivery Report</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif; font-size: 14px; line-height: 1.6; color: #1f2328; background: #ffffff; }
+  .wrapper { max-width: 760px; margin: 0 auto; padding: 32px 24px 48px; }
+  h1 { font-size: 22px; font-weight: 700; color: #1f2328; margin-bottom: 4px; }
+  .subtitle { color: #57606a; font-size: 13px; margin-bottom: 28px; }
+  h2 { font-size: 15px; font-weight: 700; color: #1f2328; margin: 28px 0 10px; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+  h3 { font-size: 13px; font-weight: 700; color: #1f2328; margin: 16px 0 6px; }
+  p { margin-bottom: 10px; color: #1f2328; }
+  code { font-family: "SFMono-Regular", Consolas, monospace; font-size: 12px; background: #f7f8fa; border: 1px solid #e5e7eb; padding: 1px 5px; border-radius: 3px; }
+  pre { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 6px; padding: 12px 14px; overflow-x: auto; font-size: 12px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 13px; }
+  th { text-align: left; padding: 7px 10px; background: #f7f8fa; border-bottom: 2px solid #e5e7eb; font-size: 11px; font-weight: 700; color: #57606a; text-transform: uppercase; letter-spacing: 0.05em; }
+  td { padding: 7px 10px; border-bottom: 1px solid #e5e7eb; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; }
+  .badge-green { background: #d1fae5; color: #065f46; }
+  .badge-yellow { background: #fef3c7; color: #92400e; }
+  .badge-red { background: #fee2e2; color: #991b1b; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-gray { background: #f3f4f6; color: #374151; }
+  .checklist { list-style: none; }
+  .checklist li { padding: 5px 0; border-bottom: 1px solid #f3f4f6; font-size: 13px; display: flex; align-items: flex-start; gap: 8px; }
+  .checklist li:last-child { border-bottom: none; }
+  .check-done { color: #059669; font-weight: 700; flex-shrink: 0; }
+  .check-partial { color: #d97706; font-weight: 700; flex-shrink: 0; }
+  .check-pending { color: #9ca3af; flex-shrink: 0; }
+  .section-box { background: #f7f8fa; border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px 16px; margin-bottom: 14px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .accent { color: #3b82d4; }
+  .muted { color: #57606a; font-size: 12px; }
+  .warning-box { background: #fef3c7; border: 1px solid #fde68a; border-radius: 6px; padding: 10px 14px; margin-bottom: 12px; font-size: 13px; }
+  footer { text-align: center; font-size: 12px; color: #9ca3af; border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<h1>FinWise AI</h1>
+<p class="subtitle">Production-Ready Full-Stack Delivery Report — Backend implementation over existing React frontend</p>
+
+
+<h2>1. Technology Stack</h2>
+<div class="two-col">
+  <div class="section-box">
+    <h3>Backend</h3>
+    <table>
+      <tr><td>Runtime</td><td><code>Node.js 20+</code></td></tr>
+      <tr><td>Language</td><td><code>TypeScript 5.6</code></td></tr>
+      <tr><td>Framework</td><td><code>Express 4.21</code></td></tr>
+      <tr><td>ORM</td><td><code>Prisma 5.20</code></td></tr>
+      <tr><td>Database</td><td><code>PostgreSQL 16</code></td></tr>
+      <tr><td>Password hash</td><td><code>Argon2id</code></td></tr>
+      <tr><td>Auth tokens</td><td><code>JWT (jsonwebtoken)</code></td></tr>
+      <tr><td>Validation</td><td><code>Zod 3.23</code></td></tr>
+      <tr><td>Security headers</td><td><code>Helmet 8</code></td></tr>
+      <tr><td>Rate limiting</td><td><code>express-rate-limit 7</code></td></tr>
+      <tr><td>Logging</td><td><code>Pino 9</code></td></tr>
+      <tr><td>Email</td><td><code>Nodemailer 9</code></td></tr>
+    </table>
+  </div>
+  <div class="section-box">
+    <h3>Frontend (unchanged)</h3>
+    <table>
+      <tr><td>Framework</td><td><code>React 18 + Vite 5</code></td></tr>
+      <tr><td>Language</td><td><code>TypeScript 5.5</code></td></tr>
+      <tr><td>Router</td><td><code>React Router v6</code></td></tr>
+      <tr><td>State</td><td><code>Zustand 4</code></td></tr>
+      <tr><td>Data fetching</td><td><code>TanStack Query 5</code></td></tr>
+      <tr><td>HTTP client</td><td><code>Axios 1.7</code></td></tr>
+      <tr><td>Forms</td><td><code>react-hook-form + Zod</code></td></tr>
+      <tr><td>Styling</td><td><code>Tailwind CSS 3</code></td></tr>
+    </table>
+  </div>
+</div>
+
+
+<h2>2. Architecture</h2>
+<pre>
+Frontend (React/Vite :5173)
+  └─ Axios (Bearer JWT from sessionStorage, withCredentials for cookie)
+       └─ Vite dev proxy: /api → localhost:8000 (no rewrite)
+            └─ Express API (:8000)
+                 ├─ Helmet (CSP, HSTS, X-Content-Type, Referrer-Policy)
+                 ├─ CORS (explicit allow-list from ALLOWED_ORIGINS)
+                 ├─ Rate limiter (auth: 10/15min, API: 200/min)
+                 ├─ authenticate middleware (JWT verify → req.user)
+                 ├─ Zod validation middleware (all endpoints)
+                 ├─ Routes → Services → Prisma → PostgreSQL
+                 └─ Central error handler (production-safe, no stack leaks)
+</pre>
+
+
+<h2>3. Database Schema</h2>
+<table>
+  <tr><th>Table</th><th>Purpose</th><th>Key Fields / Constraints</th></tr>
+  <tr><td><code>users</code></td><td>Accounts</td><td>id (UUID PK), email (UNIQUE), name, passwordHash, role (USER/ADMIN), deletedAt (soft delete)</td></tr>
+  <tr><td><code>refresh_tokens</code></td><td>Session management</td><td>tokenHash (UNIQUE), expiresAt, revokedAt; CASCADE on user delete</td></tr>
+  <tr><td><code>password_reset_tokens</code></td><td>Password reset</td><td>tokenHash (UNIQUE), expiresAt, usedAt (single-use); CASCADE on user delete</td></tr>
+  <tr><td><code>transactions</code></td><td>Financial records</td><td>userId FK, date, category (enum), type (enum), amount (Decimal 12,2), paymentMethod; indexes on userId+date, userId+type, userId+category</td></tr>
+  <tr><td><code>budgets</code></td><td>Monthly budgets</td><td>userId FK, category, month (YYYY-MM), budgetAmount; UNIQUE(userId, category, month)</td></tr>
+  <tr><td><code>loans</code></td><td>Education loans</td><td>userId FK, interestRate stored as decimal (e.g. 0.085), computed EMI/totalRepayment returned by backend, not stored</td></tr>
+  <tr><td><code>goals</code></td><td>Savings goals</td><td>userId FK, category (enum), targetAmount, currentAmount, deadline, monthlyContribution, status</td></tr>
+  <tr><td><code>income_sources</code></td><td>Monthly income</td><td>userId FK, type (enum), label, amount, month (YYYY-MM)</td></tr>
+  <tr><td><code>scholarships</code></td><td>Global seed data</td><td>No userId — shared reference data; applications tracked separately</td></tr>
+  <tr><td><code>scholarship_applications</code></td><td>Per-user status</td><td>UNIQUE(userId, scholarshipId), status (enum)</td></tr>
+  <tr><td><code>affordability_checks</code></td><td>Check history</td><td>userId FK, resultJson, checkedAt</td></tr>
+  <tr><td><code>conversations</code></td><td>AI chat threads</td><td>userId FK</td></tr>
+  <tr><td><code>chat_messages</code></td><td>AI chat messages</td><td>conversationId FK, role (enum), content, disclaimer</td></tr>
+</table>
+<p class="muted">All tables have <code>created_at</code> / <code>updated_at</code> timestamps. All monetary values use <code>Decimal(12,2)</code> (no floating point). All IDs are UUIDs. Soft delete on users via <code>deleted_at</code>.</p>
+
+
+<h2>4. API Reference (v1)</h2>
+<p class="muted">Base: <code>http://localhost:8000/api/v1</code>  |  Auth: <code>Authorization: Bearer &lt;accessToken&gt;</code></p>
+<table>
+  <tr><th>Method</th><th>Path</th><th>Auth</th><th>Description</th></tr>
+  <tr><td><code>POST</code></td><td><code>/auth/register</code></td><td>—</td><td>Register; returns access token + sets HttpOnly refresh cookie</td></tr>
+  <tr><td><code>POST</code></td><td><code>/auth/login</code></td><td>—</td><td>Login; same response shape as register</td></tr>
+  <tr><td><code>POST</code></td><td><code>/auth/logout</code></td><td>Bearer</td><td>Revoke refresh token, clear cookie</td></tr>
+  <tr><td><code>POST</code></td><td><code>/auth/logout-all</code></td><td>Bearer</td><td>Revoke ALL sessions for this user</td></tr>
+  <tr><td><code>POST</code></td><td><code>/auth/refresh</code></td><td>Cookie</td><td>Rotate refresh token, issue new access token</td></tr>
+  <tr><td><code>GET</code></td><td><code>/auth/me</code></td><td>Bearer</td><td>Get current user (id, name, email, role, createdAt)</td></tr>
+  <tr><td><code>PATCH</code></td><td><code>/auth/me</code></td><td>Bearer</td><td>Update display name</td></tr>
+  <tr><td><code>POST</code></td><td><code>/auth/forgot-password</code></td><td>—</td><td>Send reset email (always 200 — no enumeration)</td></tr>
+  <tr><td><code>POST</code></td><td><code>/auth/reset-password</code></td><td>—</td><td>Reset with single-use token; revokes all sessions</td></tr>
+  <tr><td><code>GET</code></td><td><code>/transactions</code></td><td>Bearer</td><td>List (search, category, type, dateFrom, dateTo, loanId, page, limit)</td></tr>
+  <tr><td><code>POST</code></td><td><code>/transactions</code></td><td>Bearer</td><td>Create transaction</td></tr>
+  <tr><td><code>DELETE</code></td><td><code>/transactions/:id</code></td><td>Bearer</td><td>Delete (ownership-verified)</td></tr>
+  <tr><td><code>GET/POST/PATCH</code></td><td><code>/budgets[/:id]</code></td><td>Bearer</td><td>Budget CRUD; spentAmount derived live from transactions</td></tr>
+  <tr><td><code>GET/POST/PATCH</code></td><td><code>/loans[/:id]</code></td><td>Bearer</td><td>Loan CRUD; EMI/totalRepayment calculated server-side</td></tr>
+  <tr><td><code>GET</code></td><td><code>/loans/:id/usage</code></td><td>Bearer</td><td>Loan usage breakdown by transaction category</td></tr>
+  <tr><td><code>GET/POST/PATCH/DELETE</code></td><td><code>/goals[/:id]</code></td><td>Bearer</td><td>Savings goal CRUD</td></tr>
+  <tr><td><code>GET/POST/DELETE</code></td><td><code>/income/sources[/:id]</code></td><td>Bearer</td><td>Income source CRUD</td></tr>
+  <tr><td><code>GET</code></td><td><code>/income/summary</code></td><td>Bearer</td><td>Monthly income aggregation</td></tr>
+  <tr><td><code>GET</code></td><td><code>/dashboard/summary</code></td><td>Bearer</td><td>Dashboard KPIs (income, expenses, savings, loans, health score)</td></tr>
+  <tr><td><code>GET</code></td><td><code>/analytics/summary</code></td><td>Bearer</td><td>Month-over-month income/expense comparison</td></tr>
+  <tr><td><code>GET</code></td><td><code>/analytics/category-breakdown</code></td><td>Bearer</td><td>Expense breakdown by category</td></tr>
+  <tr><td><code>GET</code></td><td><code>/analytics/monthly-trend</code></td><td>Bearer</td><td>6-month income/expense/savings trend</td></tr>
+  <tr><td><code>GET</code></td><td><code>/analytics/insights</code></td><td>Bearer</td><td>Rule-based AI insights from transaction data</td></tr>
+  <tr><td><code>GET</code></td><td><code>/financial-health</code></td><td>Bearer</td><td>Weighted health score (6 metrics) computed server-side</td></tr>
+  <tr><td><code>GET</code></td><td><code>/scholarships</code></td><td>Bearer</td><td>List scholarships + per-user application status</td></tr>
+  <tr><td><code>PATCH</code></td><td><code>/scholarships/:id/application</code></td><td>Bearer</td><td>Update application status</td></tr>
+  <tr><td><code>POST</code></td><td><code>/scholarships/check-eligibility</code></td><td>Bearer</td><td>Rule-based eligibility check</td></tr>
+  <tr><td><code>POST</code></td><td><code>/affordability/check</code></td><td>Bearer</td><td>Affordability check (all calculations server-side)</td></tr>
+  <tr><td><code>GET</code></td><td><code>/affordability/history[/:id]</code></td><td>Bearer</td><td>Past checks (IDOR-protected)</td></tr>
+  <tr><td><code>POST</code></td><td><code>/ai/chat</code></td><td>Bearer</td><td>AI chat (OpenAI if key set, else rule-based with real financial context)</td></tr>
+  <tr><td><code>GET/DELETE</code></td><td><code>/ai/conversations[/:id]</code></td><td>Bearer</td><td>Conversation history (IDOR-protected)</td></tr>
+  <tr><td><code>GET</code></td><td><code>/reports/monthly</code></td><td>Bearer</td><td>Monthly financial report</td></tr>
+  <tr><td><code>GET</code></td><td><code>/health</code></td><td>—</td><td>Health check (k8s / Docker)</td></tr>
+</table>
+
+
+<h2>5. Authentication Architecture</h2>
+<div class="section-box">
+  <h3>Token Strategy: Short-lived JWT + Rotating Refresh Token</h3>
+  <table>
+    <tr><th>Token</th><th>Type</th><th>TTL</th><th>Storage</th><th>Transport</th></tr>
+    <tr><td>Access token</td><td>Signed JWT (HS256)</td><td>15 minutes</td><td>sessionStorage (frontend design — not changed)</td><td>Authorization: Bearer header</td></tr>
+    <tr><td>Refresh token</td><td>Opaque random 64 bytes</td><td>7 days</td><td>SHA-256 hash in DB only</td><td>HttpOnly Secure SameSite cookie</td></tr>
+  </table>
+  <p style="margin-top:8px;font-size:13px">On refresh: old token revoked, new token issued (rotation). On logout: token revoked in DB. On password reset: all sessions revoked atomically. Tokens are never stored raw — only SHA-256 hash in DB.</p>
+</div>
+<div class="warning-box">
+  <strong>sessionStorage XSS note:</strong> The frontend stores JWT access tokens in sessionStorage (existing design, not changed). The 15-minute TTL and CSP headers from Helmet mitigate this risk. The refresh token is always in an HttpOnly cookie and cannot be read by JavaScript.
+</div>
+
+
+<h2>6. Authorization Model</h2>
+<ul style="padding-left:20px;margin-bottom:12px">
+  <li><strong>Every data query</strong> filters by <code>userId = req.user.userId</code> where <code>req.user</code> comes from the verified JWT, never from the request body.</li>
+  <li><strong>IDOR prevention:</strong> DELETE/PATCH/GET by ID always checks ownership. Non-owned resources return <code>404 NOT_FOUND</code> (not 403) to avoid confirming existence.</li>
+  <li><strong>Roles:</strong> <code>USER</code> and <code>ADMIN</code> enforced via <code>requireRole()</code> middleware. Roles come from DB on login, embedded in JWT — never trusted from the client.</li>
+  <li><strong>No frontend trust:</strong> No userId, role, or permission flag from request body/params is used for authorization decisions.</li>
+</ul>
+
+
+<h2>7. Security Controls</h2>
+<table>
+  <tr><th>Control</th><th>Implementation</th></tr>
+  <tr><td>Password hashing</td><td>Argon2id (memoryCost=65536 KiB, timeCost=3, parallelism=1) — OWASP recommended</td></tr>
+  <tr><td>Enumeration prevention</td><td>Login always verifies hash even if user not found (constant-time). Forgot-password always returns 200.</td></tr>
+  <tr><td>IDOR / BOLA</td><td>All resources filtered by ownership at DB layer. Non-owned = 404.</td></tr>
+  <tr><td>CORS</td><td>Explicit allow-list from ALLOWED_ORIGINS env var. Never <code>*</code>.</td></tr>
+  <tr><td>Security headers</td><td>Helmet: CSP, HSTS (prod), X-Content-Type-Options, Referrer-Policy, frameguard</td></tr>
+  <tr><td>Rate limiting</td><td>Auth: 10 req/15min. API: 200 req/min. Uses express-rate-limit with standardHeaders.</td></tr>
+  <tr><td>Input validation</td><td>Zod on every endpoint body/query/params. Coercion, length limits, numeric ranges, enum checks.</td></tr>
+  <tr><td>Payload limits</td><td>100KB body limit enforced before routes.</td></tr>
+  <tr><td>SQL injection</td><td>All queries via Prisma parameterized — no string concatenation.</td></tr>
+  <tr><td>Session revocation</td><td>Refresh tokens revocable per-token or all-at-once. Password reset revokes all sessions atomically.</td></tr>
+  <tr><td>Error safety</td><td>Stack traces / SQL / internal paths never exposed in production. AppError factory for all error shapes.</td></tr>
+  <tr><td>Secrets</td><td>All via environment variables. Zod validation at startup (fail-fast). .env never committed.</td></tr>
+  <tr><td>Audit logging</td><td>login, logout, register, password reset, profile change, resource create/update/delete. Never logs credentials.</td></tr>
+  <tr><td>Structured logging</td><td>Pino with redaction of: password, token, secret, apiKey, Authorization header, cookie.</td></tr>
+</table>
+
+
+<h2>8. Testing</h2>
+<table>
+  <tr><th>Suite</th><th>File</th><th>Coverage</th><th>Status</th></tr>
+  <tr><td>Unit — Finance</td><td><code>finance.unit.test.ts</code></td><td>EMI calculation (3 cases)</td><td><span class="badge badge-green">3 PASSED</span></td></tr>
+  <tr><td>Integration — Auth</td><td><code>auth.integration.test.ts</code></td><td>Register, login, /me, forgot-password, bad credentials, token tampering</td><td><span class="badge badge-blue">Requires DB</span></td></tr>
+  <tr><td>Security</td><td><code>security.test.ts</code></td><td>IDOR (User A/B isolation), auth bypass, SQL injection, payload size, error safety</td><td><span class="badge badge-blue">Requires DB</span></td></tr>
+  <tr><td>TypeScript</td><td>tsc --noEmit</td><td>Full backend + frontend</td><td><span class="badge badge-green">PASSED</span></td></tr>
+</table>
+<p>Integration and security tests require a running PostgreSQL instance. Run with: <code>DATABASE_URL="postgresql://..." npm test</code></p>
+
+
+<h2>9. Frontend Change Audit</h2>
+<p style="margin-bottom:8px"><strong>Target: Frontend design changes: 0 • Frontend UX changes: 0 • Frontend layout changes: 0</strong></p>
+<table>
+  <tr><th>File</th><th>Change</th><th>Justification</th></tr>
+  <tr><td><code>src/services/authService.ts</code></td><td>Replaced mock delay/hardcoded user with real API calls</td><td>Required for authentication to work end-to-end</td></tr>
+  <tr><td><code>src/services/transactionService.ts</code></td><td>Replaced mock in-memory array with API calls</td><td>Required for real transaction persistence</td></tr>
+  <tr><td><code>src/services/budgetService.ts</code></td><td>Replaced mock data with API calls</td><td>Required for real budget persistence</td></tr>
+  <tr><td><code>src/services/loanService.ts</code></td><td>Replaced mock with API calls</td><td>Required for real loan data + backend EMI calculation</td></tr>
+  <tr><td><code>src/services/incomeService.ts</code></td><td>Replaced mock with API calls</td><td>Required for real income/dashboard data</td></tr>
+  <tr><td><code>src/services/goalService.ts</code></td><td>Replaced mock with API calls</td><td>Required for real goal persistence</td></tr>
+  <tr><td><code>src/services/analyticsService.ts</code></td><td>Replaced mock with API calls</td><td>Required for real analytics from transaction data</td></tr>
+  <tr><td><code>src/services/financialHealthService.ts</code></td><td>Replaced mock with API call</td><td>Required for backend-calculated health score</td></tr>
+  <tr><td><code>src/services/scholarshipService.ts</code></td><td>Replaced mock with API calls</td><td>Required for DB-backed scholarship data</td></tr>
+  <tr><td><code>src/services/affordabilityService.ts</code></td><td>Replaced mock calculation with API call</td><td>Required — backend must own the calculation</td></tr>
+  <tr><td><code>src/services/aiService.ts</code></td><td>Replaced mock intent matcher with API call</td><td>Required for real AI chat</td></tr>
+  <tr><td><code>src/services/api.ts</code></td><td>Set baseURL to <code>''</code> (dev proxy), added <code>withCredentials: true</code></td><td>Required for Vite proxy + HttpOnly cookie refresh</td></tr>
+  <tr><td><code>src/pages/auth/LoginPage.tsx</code></td><td>Removed hardcoded demo credential hint block</td><td>Security: hardcoded credentials must not appear in production</td></tr>
+  <tr><td><code>vite.config.ts</code></td><td>Removed incorrect path rewrite from proxy (no <code>/api</code> strip)</td><td>Required: backend serves at <code>/api/v1/...</code> — rewrite broke routing</td></tr>
+</table>
+<p style="margin-top:6px"><strong>UI/UX/layout/design changes: 0.</strong> All component, page, navigation, styling, and behavior files are untouched. Only data-fetching service layer was replaced.</p>
+
+
+<h2>10. Environment Variables</h2>
+<table>
+  <tr><th>Variable</th><th>Required</th><th>Default</th><th>Notes</th></tr>
+  <tr><td><code>NODE_ENV</code></td><td>Yes</td><td>development</td><td>Controls HSTS, secure cookies, debug output</td></tr>
+  <tr><td><code>DATABASE_URL</code></td><td><strong>Yes</strong></td><td>—</td><td>PostgreSQL connection string</td></tr>
+  <tr><td><code>JWT_ACCESS_SECRET</code></td><td><strong>Yes</strong></td><td>—</td><td>Min 32 chars, random</td></tr>
+  <tr><td><code>JWT_REFRESH_SECRET</code></td><td><strong>Yes</strong></td><td>—</td><td>Min 32 chars, random, different from access secret</td></tr>
+  <tr><td><code>ALLOWED_ORIGINS</code></td><td>Yes</td><td>http://localhost:5173</td><td>Comma-separated. Production: your exact domain only.</td></tr>
+  <tr><td><code>APP_URL</code></td><td>Yes</td><td>http://localhost:5173</td><td>Used in password reset email links</td></tr>
+  <tr><td><code>JWT_ACCESS_EXPIRES_IN</code></td><td>No</td><td>15m</td><td>Keep short (15m–1h)</td></tr>
+  <tr><td><code>JWT_REFRESH_EXPIRES_DAYS</code></td><td>No</td><td>7</td><td></td></tr>
+  <tr><td><code>EMAIL_HOST / USER / PASS</code></td><td>No*</td><td>—</td><td>*Required for password reset in production</td></tr>
+  <tr><td><code>OPENAI_API_KEY</code></td><td>No</td><td>—</td><td>If set, uses GPT-4o-mini; otherwise rule-based AI</td></tr>
+  <tr><td><code>RATE_LIMIT_AUTH_MAX</code></td><td>No</td><td>10</td><td>Auth endpoint max requests per window</td></tr>
+  <tr><td><code>LOG_LEVEL</code></td><td>No</td><td>info</td><td>pino: trace/debug/info/warn/error/fatal</td></tr>
+</table>
+
+
+<h2>11. Deployment Instructions</h2>
+<div class="two-col">
+  <div class="section-box">
+    <h3>Docker (Recommended)</h3>
+    <pre>docker compose up -d
+# First run only:
+docker compose exec backend \
+  npx prisma migrate deploy
+docker compose exec backend \
+  npm run db:seed</pre>
+  </div>
+  <div class="section-box">
+    <h3>Manual</h3>
+    <pre>cd backend
+npm ci
+npx prisma generate
+npm run db:migrate:prod
+# NOT db:seed in production
+npm run build
+NODE_ENV=production node dist/server.js</pre>
+  </div>
+</div>
+
+
+<h2>12. Known Limitations / Remaining Risks</h2>
+<table>
+  <tr><th>Item</th><th>Severity</th><th>Notes</th></tr>
+  <tr><td>sessionStorage JWT</td><td><span class="badge badge-yellow">Medium</span></td><td>Frontend design decision (not changed per spec). Mitigated by 15-min TTL + CSP. Refresh token is in HttpOnly cookie.</td></tr>
+  <tr><td>AI without OpenAI key</td><td><span class="badge badge-gray">Low</span></td><td>Rule-based fallback uses real financial data but is not true LLM. Set OPENAI_API_KEY for production AI.</td></tr>
+  <tr><td>Email delivery</td><td><span class="badge badge-yellow">Medium</span></td><td>Password reset requires configured SMTP. Without it, links are logged to console (dev) only.</td></tr>
+  <tr><td>MFA / 2FA</td><td><span class="badge badge-gray">Low</span></td><td>Not implemented. Recommended if requirements grow.</td></tr>
+  <tr><td>Notifications backend</td><td><span class="badge badge-gray">Low</span></td><td>Notifications page exists in frontend; backend for push/email notifications is future work.</td></tr>
+  <tr><td>tar transitive vulnerability</td><td><span class="badge badge-yellow">Medium</span></td><td>In @mapbox/node-pre-gyp (argon2 build tool). Not reachable at runtime. No fix without replacing argon2.</td></tr>
+</table>
+
+
+<h2>13. Production-Readiness Checklist</h2>
+<ul class="checklist">
+  <li><span class="check-done">✔</span> Real database (PostgreSQL, Prisma ORM, migrations)</li>
+  <li><span class="check-done">✔</span> Multi-user support &amp; isolation (ownership enforced at DB layer, IDOR protections)</li>
+  <li><span class="check-done">✔</span> Authentication (register, login, logout, refresh, /me, logout-all)</li>
+  <li><span class="check-done">✔</span> Authorization / RBAC (USER/ADMIN roles, server-side ownership checks)</li>
+  <li><span class="check-done">✔</span> Password hashing (Argon2id, OWASP-recommended parameters)</li>
+  <li><span class="check-done">✔</span> Input validation (Zod on every endpoint — body, query, params)</li>
+  <li><span class="check-done">✔</span> SQL injection protection (Prisma parameterized queries throughout)</li>
+  <li><span class="check-done">✔</span> XSS protection (CSP headers via Helmet; no raw HTML rendering of user data)</li>
+  <li><span class="check-done">✔</span> CSRF protection (SameSite=Strict cookie in production; REST+Bearer for API endpoints)</li>
+  <li><span class="check-done">✔</span> CORS configuration (explicit allow-list, never wildcard)</li>
+  <li><span class="check-done">✔</span> Security headers (Helmet: CSP, HSTS, X-Content-Type, Referrer-Policy, frameguard)</li>
+  <li><span class="check-done">✔</span> Rate limiting / brute-force protection (auth: 10/15min, API: 200/min)</li>
+  <li><span class="check-done">✔</span> Secure sessions/cookies (HttpOnly, Secure, SameSite; rotating refresh tokens)</li>
+  <li><span class="check-done">✔</span> Secrets management (env vars only, Zod validation at startup, .env gitignored)</li>
+  <li><span class="check-done">✔</span> Error handling (centralized, production-safe, no internal leak)</li>
+  <li><span class="check-done">✔</span> Logging (Pino structured logs, sensitive fields redacted)</li>
+  <li><span class="check-done">✔</span> Audit logging (auth events, resource changes, password resets)</li>
+  <li><span class="check-done">✔</span> Dependency security (csurf removed, nodemailer upgraded to 9.0.6, uuid removed)</li>
+  <li><span class="check-partial">◑</span> Automated tests (unit PASSED; integration/security require running DB — all code written)</li>
+  <li><span class="check-partial">◑</span> API documentation (inline JSDoc + README; OpenAPI YAML is future work)</li>
+  <li><span class="check-done">✔</span> Database migrations (Prisma migrations, seed, reset commands)</li>
+  <li><span class="check-done">✔</span> Production configuration (NODE_ENV=production disables debug, enforces HTTPS, secure cookies)</li>
+  <li><span class="check-done">✔</span> Docker / deployment configuration (multi-stage Dockerfile, docker-compose.yml)</li>
+  <li><span class="check-done">✔</span> CI/CD pipeline (GitHub Actions: lint → type-check → security audit → tests → Docker build)</li>
+  <li><span class="check-partial">◑</span> Threat-model review (mitigations implemented for all Critical/High; documented in README)</li>
+  <li><span class="check-partial">◑</span> Adversarial security review (test suite covers IDOR, injection, bypass; full penetration test pending)</li>
+</ul>
+
+<footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

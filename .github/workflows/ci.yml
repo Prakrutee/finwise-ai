@@ -1,0 +1,143 @@
+# ── GitHub Actions CI/CD Pipeline ────────────────────────────────────────────
+# Runs on every push and PR to main.
+# Blocks deployment on any failure.
+
+name: FinWise AI — CI/CD
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+env:
+  NODE_VERSION: "20"
+
+jobs:
+  # ── Backend CI ──────────────────────────────────────────────────────────────
+  backend-ci:
+    name: Backend — Lint, TypeCheck, Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: finwise_test
+          POSTGRES_USER: finwise_test
+          POSTGRES_PASSWORD: test_secret
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Security audit
+        run: npm audit --audit-level=high
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Type check
+        run: npm run type-check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Run database migrations (test DB)
+        env:
+          DATABASE_URL: postgresql://finwise_test:test_secret@localhost:5432/finwise_test?schema=public
+        run: npx prisma migrate deploy
+
+      - name: Run all tests
+        env:
+          NODE_ENV: test
+          DATABASE_URL: postgresql://finwise_test:test_secret@localhost:5432/finwise_test?schema=public
+          DATABASE_TEST_URL: postgresql://finwise_test:test_secret@localhost:5432/finwise_test?schema=public
+          JWT_ACCESS_SECRET: test_access_secret_at_least_32_chars_here
+          JWT_REFRESH_SECRET: test_refresh_secret_at_least_32_chars_here
+          JWT_ACCESS_EXPIRES_IN: 15m
+          JWT_REFRESH_EXPIRES_DAYS: "7"
+          PASSWORD_RESET_EXPIRES_MINUTES: "60"
+          ALLOWED_ORIGINS: http://localhost:5173
+          LOG_LEVEL: error
+          APP_URL: http://localhost:5173
+        run: npm test -- --coverage
+
+      - name: Upload coverage
+        uses: codecov/codecov-action@v4
+        with:
+          directory: backend/coverage
+          flags: backend
+        if: always()
+
+  # ── Frontend CI ─────────────────────────────────────────────────────────────
+  frontend-ci:
+    name: Frontend — TypeCheck, Lint, Build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: .
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Security audit
+        run: npm audit --audit-level=high
+
+      - name: Type check
+        run: npm run type-check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        env:
+          VITE_API_BASE_URL: http://localhost:8000
+        run: npm run build
+
+  # ── Docker build check ───────────────────────────────────────────────────────
+  docker-build:
+    name: Docker — Backend image builds
+    runs-on: ubuntu-latest
+    needs: [backend-ci]
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Docker image (no push — just validate)
+        run: docker build -t finwise-backend:ci ./backend

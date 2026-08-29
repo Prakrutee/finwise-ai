@@ -153,13 +153,6 @@ export default function LoginPage() {
         </Link>
       </p>
 
-      {/* Demo hint */}
-      <div className="mt-4 p-3 bg-[#E8C9CF]/20 dark:bg-[#E8C9CF]/5 rounded-xl border border-[#E8C9CF]/40 dark:border-[#E8C9CF]/10">
-        <p className="text-xs text-[#9E9E9E] text-center">
-          <span className="font-semibold text-[#A25524]">Demo:</span>{' '}
-          jatin@example.com / password123
-        </p>
-      </div>
     </AuthLayout>
   );
 }

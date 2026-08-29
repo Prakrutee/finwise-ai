@@ -1,10 +1,13 @@
 // ── Centralized Axios instance ───────────────────────────────────────────────
 import axios from 'axios';
 
-const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:8000';
+// In dev, Vite proxies /api → localhost:8000 (no rewrite).
+// In production, VITE_API_BASE_URL should be the backend origin.
+const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '';
 
 export const apiClient = axios.create({
   baseURL: BASE_URL,
+  withCredentials: true,   // Include HttpOnly refresh token cookie on /auth/* calls
   headers: {
     'Content-Type': 'application/json',
   },
